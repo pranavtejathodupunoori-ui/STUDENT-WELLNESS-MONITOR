@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)http://127.0.0.1:5500/Mindwell.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Mental Health Platform</title>
+    <script src="./MindWell - Mental Health Platform_files/saved_resource"></script>
+    <script src="./MindWell - Mental Health Platform_files/chart.js.download"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box, 
+                        linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c) border-box;
+        }
+        .mood-btn { 
+            transition: all 0.3s ease; 
+            border: 2px solid transparent;
+            background: linear-gradient(var(--bg-color, #f3f4f6), var(--bg-color, #f3f4f6)) padding-box, 
+                        linear-gradient(45deg, #3b82f6, #8b5cf6, #ec4899) border-box;
+        }
+        .mood-btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .gradient-border {
+            border: 3px solid transparent;
+            background: linear-gradient(white, white) padding-box, 
+                        linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4) border-box;
+        }
+        .header-border {
+            border-bottom: 4px solid transparent;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) padding-box,
+                        linear-gradient(90deg, #ffd700, #ff6b6b, #4ecdc4, #45b7d1) border-box;
+        }
+        .section-border {
+            border: 2px solid transparent;
+            background: linear-gradient(#f8fafc, #f8fafc) padding-box,
+                        linear-gradient(135deg, #667eea, #764ba2, #f093fb) border-box;
+            border-radius: 16px;
+        }
+        .animated-border {
+            position: relative;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #ff6b6b) border-box;
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        .glow-border {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3), 
+                        0 0 40px rgba(118, 75, 162, 0.2),
+                        inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .sparkle {
+            position: relative;
+            overflow: hidden;
+        }
+        .sparkle::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: sparkle 3s linear infinite;
+        }
+        @keyframes sparkle {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .neon-glow {
+            text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .rainbow-border {
+            background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            background-size: 400% 400%;
+            animation: rainbow 4s ease infinite;
+        }
+        @keyframes rainbow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-32{bottom:8rem}.bottom-64{bottom:16rem}.left-1\/2{left:50%}.left-1\/4{left:25%}.left-10{left:2.5rem}.right-1\/3{right:33.333333%}.right-10{right:2.5rem}.right-20{right:5rem}.top-1\/2{top:50%}.top-10{top:2.5rem}.top-32{top:8rem}.top-64{top:16rem}.mx-4{margin-left:1rem;margin-right:1rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-8{margin-top:2rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-3{height:0.75rem}.h-32{height:8rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1{width:0.25rem}.w-1\.5{width:0.375rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-3{width:0.75rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.flex-1{flex:1 1 0%}.cursor-pointer{cursor:pointer}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-6 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1.5rem * var(--tw-space-x-reverse));margin-left:calc(1.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-x-hidden{overflow-x:hidden}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-300{--tw-bg-opacity:1;background-color:rgb(147 197 253 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-cyan-50{--tw-bg-opacity:1;background-color:rgb(236 254 255 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-fuchsia-50{--tw-bg-opacity:1;background-color:rgb(253 244 255 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-green-300{--tw-bg-opacity:1;background-color:rgb(134 239 172 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-lime-50{--tw-bg-opacity:1;background-color:rgb(247 254 231 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-orange-500{--tw-bg-opacity:1;background-color:rgb(249 115 22 / var(--tw-bg-opacity, 1))}.bg-pink-300{--tw-bg-opacity:1;background-color:rgb(249 168 212 / var(--tw-bg-opacity, 1))}.bg-pink-50{--tw-bg-opacity:1;background-color:rgb(253 242 248 / var(--tw-bg-opacity, 1))}.bg-purple-300{--tw-bg-opacity:1;background-color:rgb(216 180 254 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-purple-500{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-teal-50{--tw-bg-opacity:1;background-color:rgb(240 253 250 / var(--tw-bg-opacity, 1))}.bg-violet-50{--tw-bg-opacity:1;background-color:rgb(245 243 255 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-300{--tw-bg-opacity:1;background-color:rgb(253 224 71 / var(--tw-bg-opacity, 1))}.bg-yellow-500{--tw-bg-opacity:1;background-color:rgb(234 179 8 / var(--tw-bg-opacity, 1))}.bg-opacity-20{--tw-bg-opacity:0.2}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-100{--tw-gradient-from:#dbeafe var(--tw-gradient-from-position);--tw-gradient-to:rgb(219 234 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-50{--tw-gradient-from:#eff6ff var(--tw-gradient-from-position);--tw-gradient-to:rgb(239 246 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-100{--tw-gradient-from:#dcfce7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 252 231 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-50{--tw-gradient-from:#f0fdf4 var(--tw-gradient-from-position);--tw-gradient-to:rgb(240 253 244 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-green-500{--tw-gradient-from:#22c55e var(--tw-gradient-from-position);--tw-gradient-to:rgb(34 197 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-100{--tw-gradient-from:#ffedd5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 237 213 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-500{--tw-gradient-from:#a855f7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(168 85 247 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-100{--tw-gradient-from:#fee2e2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 226 226 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-100{--tw-gradient-from:#fef9c3 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 249 195 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-yellow-50{--tw-gradient-from:#fefce8 var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 252 232 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-blue-100{--tw-gradient-to:#dbeafe var(--tw-gradient-to-position)}.to-blue-200{--tw-gradient-to:#bfdbfe var(--tw-gradient-to-position)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-green-100{--tw-gradient-to:#dcfce7 var(--tw-gradient-to-position)}.to-green-200{--tw-gradient-to:#bbf7d0 var(--tw-gradient-to-position)}.to-green-600{--tw-gradient-to:#16a34a var(--tw-gradient-to-position)}.to-orange-200{--tw-gradient-to:#fed7aa var(--tw-gradient-to-position)}.to-purple-600{--tw-gradient-to:#9333ea var(--tw-gradient-to-position)}.to-red-200{--tw-gradient-to:#fecaca var(--tw-gradient-to-position)}.to-yellow-100{--tw-gradient-to:#fef9c3 var(--tw-gradient-to-position)}.to-yellow-200{--tw-gradient-to:#fef08a var(--tw-gradient-to-position)}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-center{text-align:center}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-cyan-700{--tw-text-opacity:1;color:rgb(14 116 144 / var(--tw-text-opacity, 1))}.text-cyan-800{--tw-text-opacity:1;color:rgb(21 94 117 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-fuchsia-700{--tw-text-opacity:1;color:rgb(162 28 175 / var(--tw-text-opacity, 1))}.text-fuchsia-800{--tw-text-opacity:1;color:rgb(134 25 143 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-indigo-800{--tw-text-opacity:1;color:rgb(55 48 163 / var(--tw-text-opacity, 1))}.text-lime-700{--tw-text-opacity:1;color:rgb(77 124 15 / var(--tw-text-opacity, 1))}.text-lime-800{--tw-text-opacity:1;color:rgb(63 98 18 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-orange-700{--tw-text-opacity:1;color:rgb(194 65 12 / var(--tw-text-opacity, 1))}.text-orange-800{--tw-text-opacity:1;color:rgb(154 52 18 / var(--tw-text-opacity, 1))}.text-pink-700{--tw-text-opacity:1;color:rgb(190 24 93 / var(--tw-text-opacity, 1))}.text-pink-800{--tw-text-opacity:1;color:rgb(157 23 77 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-purple-800{--tw-text-opacity:1;color:rgb(107 33 168 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-sky-800{--tw-text-opacity:1;color:rgb(7 89 133 / var(--tw-text-opacity, 1))}.text-teal-700{--tw-text-opacity:1;color:rgb(15 118 110 / var(--tw-text-opacity, 1))}.text-teal-800{--tw-text-opacity:1;color:rgb(17 94 89 / var(--tw-text-opacity, 1))}.text-violet-700{--tw-text-opacity:1;color:rgb(109 40 217 / var(--tw-text-opacity, 1))}.text-violet-800{--tw-text-opacity:1;color:rgb(91 33 182 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-yellow-600{--tw-text-opacity:1;color:rgb(202 138 4 / var(--tw-text-opacity, 1))}.text-yellow-700{--tw-text-opacity:1;color:rgb(161 98 7 / var(--tw-text-opacity, 1))}.text-yellow-800{--tw-text-opacity:1;color:rgb(133 77 14 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.opacity-40{opacity:0.4}.opacity-50{opacity:0.5}.opacity-60{opacity:0.6}.opacity-70{opacity:0.7}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-blue-600:hover{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.hover\:from-blue-200:hover{--tw-gradient-from:#bfdbfe var(--tw-gradient-from-position);--tw-gradient-to:rgb(191 219 254 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-blue-600:hover{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-green-200:hover{--tw-gradient-from:#bbf7d0 var(--tw-gradient-from-position);--tw-gradient-to:rgb(187 247 208 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-green-600:hover{--tw-gradient-from:#16a34a var(--tw-gradient-from-position);--tw-gradient-to:rgb(22 163 74 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-orange-200:hover{--tw-gradient-from:#fed7aa var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 215 170 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-purple-600:hover{--tw-gradient-from:#9333ea var(--tw-gradient-from-position);--tw-gradient-to:rgb(147 51 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-red-200:hover{--tw-gradient-from:#fecaca var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 202 202 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-yellow-200:hover{--tw-gradient-from:#fef08a var(--tw-gradient-from-position);--tw-gradient-to:rgb(254 240 138 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-blue-300:hover{--tw-gradient-to:#93c5fd var(--tw-gradient-to-position)}.hover\:to-blue-700:hover{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.hover\:to-green-300:hover{--tw-gradient-to:#86efac var(--tw-gradient-to-position)}.hover\:to-green-700:hover{--tw-gradient-to:#15803d var(--tw-gradient-to-position)}.hover\:to-orange-300:hover{--tw-gradient-to:#fdba74 var(--tw-gradient-to-position)}.hover\:to-purple-700:hover{--tw-gradient-to:#7e22ce var(--tw-gradient-to-position)}.hover\:to-red-300:hover{--tw-gradient-to:#fca5a5 var(--tw-gradient-to-position)}.hover\:to-yellow-300:hover{--tw-gradient-to:#fde047 var(--tw-gradient-to-position)}.hover\:text-blue-200:hover{--tw-text-opacity:1;color:rgb(191 219 254 / var(--tw-text-opacity, 1))}.focus\:border-transparent:focus{border-color:transparent}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen relative overflow-x-hidden" style="background: linear-gradient(to right, #1e3a8a 50%, #000000 50%);">
+    <!-- Floating particles background -->
+    <div class="fixed inset-0 pointer-events-none">
+        <div class="absolute top-10 left-10 w-2 h-2 bg-white rounded-full opacity-70 floating-animation"></div>
+        <div class="absolute top-32 right-20 w-1 h-1 bg-blue-300 rounded-full opacity-60 floating-animation" style="animation-delay: 1s;"></div>
+        <div class="absolute top-64 left-1/4 w-1.5 h-1.5 bg-purple-300 rounded-full opacity-50 floating-animation" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-32 right-1/3 w-2 h-2 bg-pink-300 rounded-full opacity-40 floating-animation" style="animation-delay: 3s;"></div>
+        <div class="absolute bottom-64 left-1/2 w-1 h-1 bg-yellow-300 rounded-full opacity-60 floating-animation" style="animation-delay: 4s;"></div>
+        <div class="absolute top-1/2 right-10 w-1.5 h-1.5 bg-green-300 rounded-full opacity-50 floating-animation" style="animation-delay: 5s;"></div>
+    </div>
+    
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg header-border">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center floating-animation sparkle">
+                        <span class="text-3xl">🧠</span>
+                    </div>
+                    <h1 class="text-5xl font-bold neon-glow">MindWell</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <button onclick="showSection(&#39;dashboard&#39;)" class="nav-btn hover:text-blue-200 transition-colors">Dashboard</button>
+                    <button onclick="showSection(&#39;checkin&#39;)" class="nav-btn hover:text-blue-200 transition-colors">Check-in</button>
+                    <button onclick="showSection(&#39;insights&#39;)" class="nav-btn hover:text-blue-200 transition-colors">Insights</button>
+                    <button onclick="showSection(&#39;wellness&#39;)" class="nav-btn hover:text-blue-200 transition-colors">Wellness</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Stats Cards -->
+                <div class="bg-white rounded-xl p-6 card-shadow animated-border glow-border hover-lift sparkle">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Current Streak</p>
+                            <p class="text-4xl font-bold text-blue-600 neon-glow" id="streak">0</p>
+                        </div>
+                        <div class="text-4xl floating-animation">🔥</div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 card-shadow animated-border glow-border hover-lift sparkle">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Average Mood</p>
+                            <p class="text-4xl font-bold text-green-600 neon-glow" id="avgMood">0.0</p>
+                        </div>
+                        <div class="text-4xl floating-animation">😊</div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 card-shadow animated-border glow-border hover-lift sparkle">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Total Check-ins</p>
+                            <p class="text-4xl font-bold text-purple-600 neon-glow" id="totalCheckins">0</p>
+                        </div>
+                        <div class="text-4xl floating-animation">📊</div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 card-shadow animated-border glow-border hover-lift sparkle">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-600 text-sm">Wellness Score</p>
+                            <p class="text-4xl font-bold text-orange-600 neon-glow" id="wellnessScore">0</p>
+                        </div>
+                        <div class="text-4xl floating-animation">⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="bg-white rounded-xl p-6 card-shadow gradient-border mb-8">
+                <h2 class="text-4xl font-semibold mb-4">Quick Actions</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <button onclick="showSection(&#39;checkin&#39;)" class="bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white px-6 py-4 rounded-xl transition-all duration-300 flex items-center space-x-2 hover-lift sparkle shadow-lg">
+                        <span class="text-xl">📝</span>
+                        <span class="font-semibold">Daily Check-in</span>
+                    </button>
+                    <button onclick="showSection(&#39;insights&#39;)" class="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-6 py-4 rounded-xl transition-all duration-300 flex items-center space-x-2 hover-lift sparkle shadow-lg">
+                        <span class="text-xl">📈</span>
+                        <span class="font-semibold">View Trends</span>
+                    </button>
+                    <button onclick="showSection(&#39;wellness&#39;)" class="bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white px-6 py-4 rounded-xl transition-all duration-300 flex items-center space-x-2 hover-lift sparkle shadow-lg">
+                        <span class="text-xl">🎯</span>
+                        <span class="font-semibold">Get Recommendations</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-white rounded-xl p-6 card-shadow">
+                <h2 class="text-xl font-semibold mb-4">Recent Activity</h2>
+                <div id="recentActivity" class="space-y-3"><p class="text-gray-500 text-center py-4">No check-ins yet. Start your wellness journey today!</p></div>
+            </div>
+        </section>
+
+        <!-- Check-in Section -->
+        <section id="checkin" class="section hidden">
+            <div class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-xl p-8 card-shadow section-border">
+                    <h2 class="text-5xl font-bold text-center mb-6">Daily Mood Check-in</h2>
+                    
+                    <!-- Mood Selection -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-semibold mb-4">How are you feeling today?</h3>
+                        <div class="grid grid-cols-5 gap-4">
+                            <button onclick="selectMood(1, &#39;😢&#39;)" class="mood-btn bg-gradient-to-br from-red-100 to-red-200 hover:from-red-200 hover:to-red-300 p-6 rounded-2xl text-center transition-all hover-lift sparkle shadow-lg">
+                                <div class="text-5xl mb-2 floating-animation">😢</div>
+                                <div class="text-sm font-semibold">Very Sad</div>
+                            </button>
+                            <button onclick="selectMood(3, &#39;😕&#39;)" class="mood-btn bg-gradient-to-br from-orange-100 to-orange-200 hover:from-orange-200 hover:to-orange-300 p-6 rounded-2xl text-center transition-all hover-lift sparkle shadow-lg">
+                                <div class="text-5xl mb-2 floating-animation">😕</div>
+                                <div class="text-sm font-semibold">Sad</div>
+                            </button>
+                            <button onclick="selectMood(5, &#39;😐&#39;)" class="mood-btn bg-gradient-to-br from-yellow-100 to-yellow-200 hover:from-yellow-200 hover:to-yellow-300 p-6 rounded-2xl text-center transition-all hover-lift sparkle shadow-lg">
+                                <div class="text-5xl mb-2 floating-animation">😐</div>
+                                <div class="text-sm font-semibold">Neutral</div>
+                            </button>
+                            <button onclick="selectMood(7, &#39;😊&#39;)" class="mood-btn bg-gradient-to-br from-green-100 to-green-200 hover:from-green-200 hover:to-green-300 p-6 rounded-2xl text-center transition-all hover-lift sparkle shadow-lg">
+                                <div class="text-5xl mb-2 floating-animation">😊</div>
+                                <div class="text-sm font-semibold">Happy</div>
+                            </button>
+                            <button onclick="selectMood(9, &#39;😄&#39;)" class="mood-btn bg-gradient-to-br from-blue-100 to-blue-200 hover:from-blue-200 hover:to-blue-300 p-6 rounded-2xl text-center transition-all hover-lift sparkle shadow-lg">
+                                <div class="text-5xl mb-2 floating-animation">😄</div>
+                                <div class="text-sm font-semibold">Very Happy</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Journal Entry -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-4">What's on your mind? (Optional)</h3>
+                        <textarea id="journalEntry" placeholder="Share your thoughts, feelings, or what happened today..." class="w-full p-4 border border-gray-300 rounded-lg resize-none h-32 focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+                    </div>
+
+                    <!-- Activities -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-semibold mb-4">Activities today:</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="exercise">
+                                <span>🏃 Exercise</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="meditation">
+                                <span>🧘 Meditation</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="socializing">
+                                <span>👥 Socializing</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="work">
+                                <span>💼 Work</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="hobbies">
+                                <span>🎨 Hobbies</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="sleep">
+                                <span>😴 Good Sleep</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="nature">
+                                <span>🌳 Nature</span>
+                            </label>
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" class="activity-checkbox" value="reading">
+                                <span>📚 Reading</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button onclick="submitCheckin()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                        Submit Check-in
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="section hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Mood Trend Chart -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-xl font-semibold mb-4">Mood Trends (Last 30 Days)</h2>
+                    <canvas id="moodChart" width="0" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;"></canvas>
+                </div>
+
+                <!-- Activity Impact -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-xl font-semibold mb-4">Activity Impact on Mood</h2>
+                    <canvas id="activityChart" width="0" height="0" style="display: block; box-sizing: border-box; height: 0px; width: 0px;"></canvas>
+                </div>
+
+                <!-- Sentiment Analysis -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-xl font-semibold mb-4">Journal Sentiment Analysis</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-green-600 font-medium">Positive</span>
+                            <div class="flex-1 mx-4 bg-gray-200 rounded-full h-3">
+                                <div class="bg-green-500 h-3 rounded-full" style="width: 65%"></div>
+                            </div>
+                            <span class="text-sm text-gray-600">65%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-yellow-600 font-medium">Neutral</span>
+                            <div class="flex-1 mx-4 bg-gray-200 rounded-full h-3">
+                                <div class="bg-yellow-500 h-3 rounded-full" style="width: 25%"></div>
+                            </div>
+                            <span class="text-sm text-gray-600">25%</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-red-600 font-medium">Negative</span>
+                            <div class="flex-1 mx-4 bg-gray-200 rounded-full h-3">
+                                <div class="bg-red-500 h-3 rounded-full" style="width: 10%"></div>
+                            </div>
+                            <span class="text-sm text-gray-600">10%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly Summary -->
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <h2 class="text-xl font-semibold mb-4">This Week's Summary</h2>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                            <span>Your mood has been trending upward</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-blue-500 rounded-full"></div>
+                            <span>Exercise days show 23% higher mood scores</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-purple-500 rounded-full"></div>
+                            <span>Most positive entries mention social activities</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-3 h-3 bg-orange-500 rounded-full"></div>
+                            <span>Sleep quality correlates with next-day mood</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellness Section -->
+        <section id="wellness" class="section hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-bold text-center mb-8">Personalized Wellness Recommendations</h2>
+                
+                <!-- Recommendation Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Mood Boosters -->
+                    <div class="bg-white rounded-xl p-6 card-shadow hover-lift sparkle rainbow-border" style="padding: 2px;">
+                        <div class="bg-white rounded-xl p-6 h-full">
+                            <div class="text-center mb-4">
+                                <div class="text-5xl mb-2 floating-animation">🌟</div>
+                                <h3 class="text-xl font-bold neon-glow text-yellow-600">Mood Boosters</h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="bg-gradient-to-r from-yellow-50 to-yellow-100 p-4 rounded-xl shadow-sm hover-lift">
+                                    <h4 class="font-semibold text-yellow-800">Morning Sunlight</h4>
+                                    <p class="text-sm text-yellow-700">Get 10-15 minutes of natural light within an hour of waking</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-green-50 to-green-100 p-4 rounded-xl shadow-sm hover-lift">
+                                    <h4 class="font-semibold text-green-800">Gratitude Practice</h4>
+                                    <p class="text-sm text-green-700">Write down 3 things you're grateful for each morning</p>
+                                </div>
+                                <div class="bg-gradient-to-r from-blue-50 to-blue-100 p-4 rounded-xl shadow-sm hover-lift">
+                                    <h4 class="font-semibold text-blue-800">Music Therapy</h4>
+                                    <p class="text-sm text-blue-700">Listen to upbeat music for 15 minutes daily</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stress Relief -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🧘</div>
+                            <h3 class="text-lg font-semibold">Stress Relief</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-purple-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-purple-800">Deep Breathing</h4>
+                                <p class="text-sm text-purple-700">Practice 4-7-8 breathing technique for 5 minutes</p>
+                            </div>
+                            <div class="bg-indigo-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-indigo-800">Progressive Relaxation</h4>
+                                <p class="text-sm text-indigo-700">Tense and release muscle groups for 10 minutes</p>
+                            </div>
+                            <div class="bg-teal-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-teal-800">Nature Walk</h4>
+                                <p class="text-sm text-teal-700">Take a 20-minute walk in a natural setting</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Hygiene -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">😴</div>
+                            <h3 class="text-lg font-semibold">Sleep Hygiene</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-gray-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-gray-800">Screen Curfew</h4>
+                                <p class="text-sm text-gray-700">No screens 1 hour before bedtime</p>
+                            </div>
+                            <div class="bg-pink-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-pink-800">Bedtime Routine</h4>
+                                <p class="text-sm text-pink-700">Create a consistent 30-minute wind-down routine</p>
+                            </div>
+                            <div class="bg-cyan-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-cyan-800">Cool Environment</h4>
+                                <p class="text-sm text-cyan-700">Keep bedroom temperature between 65-68°F</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Physical Activity -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🏃</div>
+                            <h3 class="text-lg font-semibold">Physical Activity</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-red-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-red-800">Daily Movement</h4>
+                                <p class="text-sm text-red-700">Aim for 30 minutes of moderate activity daily</p>
+                            </div>
+                            <div class="bg-orange-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-orange-800">Strength Training</h4>
+                                <p class="text-sm text-orange-700">Include 2-3 strength sessions per week</p>
+                            </div>
+                            <div class="bg-lime-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-lime-800">Stretching</h4>
+                                <p class="text-sm text-lime-700">Do 10 minutes of stretching before bed</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Connection -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">👥</div>
+                            <h3 class="text-lg font-semibold">Social Connection</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-rose-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-rose-800">Daily Check-in</h4>
+                                <p class="text-sm text-rose-700">Call or text a friend or family member daily</p>
+                            </div>
+                            <div class="bg-violet-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-violet-800">Group Activities</h4>
+                                <p class="text-sm text-violet-700">Join a club or group with shared interests</p>
+                            </div>
+                            <div class="bg-emerald-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-emerald-800">Volunteer</h4>
+                                <p class="text-sm text-emerald-700">Spend time helping others in your community</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mindfulness -->
+                    <div class="bg-white rounded-xl p-6 card-shadow">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">🎯</div>
+                            <h3 class="text-lg font-semibold">Mindfulness</h3>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="bg-amber-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-amber-800">Meditation</h4>
+                                <p class="text-sm text-amber-700">Practice 10 minutes of mindfulness meditation daily</p>
+                            </div>
+                            <div class="bg-sky-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-sky-800">Body Scan</h4>
+                                <p class="text-sm text-sky-700">Do a 15-minute body scan before sleep</p>
+                            </div>
+                            <div class="bg-fuchsia-50 p-3 rounded-lg">
+                                <h4 class="font-medium text-fuchsia-800">Mindful Eating</h4>
+                                <p class="text-sm text-fuchsia-700">Eat one meal per day without distractions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personalized Tips -->
+                <div class="mt-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-6 text-white gradient-border">
+                    <h3 class="text-xl font-semibold mb-4">🎯 Personalized Tips Based on Your Data</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <h4 class="font-medium mb-2">Your Best Days Include:</h4>
+                            <p class="text-sm">Exercise, social activities, and good sleep. Try to combine these for optimal mood.</p>
+                        </div>
+                        <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                            <h4 class="font-medium mb-2">Consider Adding:</h4>
+                            <p class="text-sm">Morning meditation sessions - your mood tends to be lower on days without mindfulness practice.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Global variables
+        let currentMood = null;
+        let moodData = JSON.parse(localStorage.getItem('moodData')) || [];
+        let currentSection = 'dashboard';
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDashboard();
+            updateRecentActivity();
+            initializeCharts();
+        });
+
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            currentSection = sectionName;
+            
+            // Update nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-blue-200');
+            });
+            
+            if (sectionName === 'insights') {
+                setTimeout(initializeCharts, 100);
+            }
+        }
+
+        // Mood selection
+        function selectMood(value, emoji) {
+            currentMood = { value, emoji };
+            
+            // Update button styles
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300', 'bg-blue-100');
+            });
+            
+            event.target.closest('.mood-btn').classList.add('ring-4', 'ring-blue-300', 'bg-blue-100');
+        }
+
+        // Submit check-in
+        function submitCheckin() {
+            if (!currentMood) {
+                alert('Please select your mood first!');
+                return;
+            }
+
+            const journalEntry = document.getElementById('journalEntry').value;
+            const activities = Array.from(document.querySelectorAll('.activity-checkbox:checked')).map(cb => cb.value);
+            
+            const checkinData = {
+                date: new Date().toISOString().split('T')[0],
+                mood: currentMood,
+                journal: journalEntry,
+                activities: activities,
+                timestamp: new Date().toISOString()
+            };
+
+            // Save to localStorage
+            moodData.push(checkinData);
+            localStorage.setItem('moodData', JSON.stringify(moodData));
+
+            // Analyze sentiment
+            const sentiment = analyzeSentiment(journalEntry);
+            
+            // Show success message
+            alert(`Check-in submitted! 🎉\n\nMood: ${currentMood.emoji}\nSentiment: ${sentiment}\nActivities: ${activities.length} selected`);
+            
+            // Reset form
+            currentMood = null;
+            document.getElementById('journalEntry').value = '';
+            document.querySelectorAll('.activity-checkbox').forEach(cb => cb.checked = false);
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300', 'bg-blue-100');
+            });
+            
+            // Update dashboard
+            updateDashboard();
+            updateRecentActivity();
+            
+            // Switch to dashboard
+            showSection('dashboard');
+        }
+
+        // Simple sentiment analysis
+        function analyzeSentiment(text) {
+            if (!text) return 'Neutral';
+            
+            const positiveWords = ['happy', 'good', 'great', 'amazing', 'wonderful', 'excited', 'love', 'joy', 'peaceful', 'grateful', 'blessed', 'fantastic', 'awesome', 'brilliant', 'excellent'];
+            const negativeWords = ['sad', 'bad', 'terrible', 'awful', 'hate', 'angry', 'frustrated', 'depressed', 'anxious', 'worried', 'stressed', 'horrible', 'miserable', 'upset'];
+            
+            const words = text.toLowerCase().split(/\W+/);
+            let positiveCount = 0;
+            let negativeCount = 0;
+            
+            words.forEach(word => {
+                if (positiveWords.includes(word)) positiveCount++;
+                if (negativeWords.includes(word)) negativeCount++;
+            });
+            
+            if (positiveCount > negativeCount) return 'Positive';
+            if (negativeCount > positiveCount) return 'Negative';
+            return 'Neutral';
+        }
+
+        // Update dashboard stats
+        function updateDashboard() {
+            const streak = calculateStreak();
+            const avgMood = calculateAverageMood();
+            const totalCheckins = moodData.length;
+            const wellnessScore = calculateWellnessScore();
+            
+            document.getElementById('streak').textContent = streak;
+            document.getElementById('avgMood').textContent = avgMood.toFixed(1);
+            document.getElementById('totalCheckins').textContent = totalCheckins;
+            document.getElementById('wellnessScore').textContent = wellnessScore;
+        }
+
+        // Calculate streak
+        function calculateStreak() {
+            if (moodData.length === 0) return 0;
+            
+            const today = new Date();
+            let streak = 0;
+            
+            for (let i = 0; i < 30; i++) {
+                const checkDate = new Date(today);
+                checkDate.setDate(today.getDate() - i);
+                const dateString = checkDate.toISOString().split('T')[0];
+                
+                const hasEntry = moodData.some(entry => entry.date === dateString);
+                if (hasEntry) {
+                    streak++;
+                } else if (i > 0) {
+                    break;
+                }
+            }
+            
+            return streak;
+        }
+
+        // Calculate average mood
+        function calculateAverageMood() {
+            if (moodData.length === 0) return 0;
+            const sum = moodData.reduce((acc, entry) => acc + entry.mood.value, 0);
+            return sum / moodData.length;
+        }
+
+        // Calculate wellness score
+        function calculateWellnessScore() {
+            if (moodData.length === 0) return 0;
+            
+            const recentData = moodData.slice(-7); // Last 7 entries
+            const avgMood = recentData.reduce((acc, entry) => acc + entry.mood.value, 0) / recentData.length;
+            const streak = calculateStreak();
+            const activityDiversity = calculateActivityDiversity();
+            
+            return Math.min(100, Math.round((avgMood * 10) + (streak * 2) + (activityDiversity * 5)));
+        }
+
+        // Calculate activity diversity
+        function calculateActivityDiversity() {
+            if (moodData.length === 0) return 0;
+            
+            const recentData = moodData.slice(-7);
+            const allActivities = new Set();
+            
+            recentData.forEach(entry => {
+                entry.activities.forEach(activity => allActivities.add(activity));
+            });
+            
+            return allActivities.size;
+        }
+
+        // Update recent activity
+        function updateRecentActivity() {
+            const container = document.getElementById('recentActivity');
+            const recentEntries = moodData.slice(-5).reverse();
+            
+            if (recentEntries.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No check-ins yet. Start your wellness journey today!</p>';
+                return;
+            }
+            
+            container.innerHTML = recentEntries.map(entry => {
+                const date = new Date(entry.timestamp).toLocaleDateString();
+                const sentiment = analyzeSentiment(entry.journal);
+                return `
+                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">${entry.mood.emoji}</div>
+                            <div>
+                                <div class="font-medium">${date}</div>
+                                <div class="text-sm text-gray-600">Mood: ${entry.mood.value}/10 • Sentiment: ${sentiment}</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-500">${entry.activities.length} activities</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Initialize charts
+        function initializeCharts() {
+            initializeMoodChart();
+            initializeActivityChart();
+        }
+
+        // Initialize mood trend chart
+        function initializeMoodChart() {
+            const ctx = document.getElementById('moodChart');
+            if (!ctx) return;
+            
+            // Generate sample data for the last 30 days
+            const last30Days = [];
+            const moodValues = [];
+            
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                last30Days.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                
+                // Find actual data or generate sample
+                const dateString = date.toISOString().split('T')[0];
+                const entry = moodData.find(e => e.date === dateString);
+                moodValues.push(entry ? entry.mood.value : Math.floor(Math.random() * 4) + 5);
+            }
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: last30Days,
+                    datasets: [{
+                        label: 'Mood Score',
+                        data: moodValues,
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize activity impact chart
+        function initializeActivityChart() {
+            const ctx = document.getElementById('activityChart');
+            if (!ctx) return;
+            
+            const activities = ['Exercise', 'Meditation', 'Social', 'Sleep', 'Nature', 'Hobbies'];
+            const impact = [8.2, 7.8, 8.5, 7.9, 8.1, 7.6]; // Sample impact scores
+            
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: activities,
+                    datasets: [{
+                        label: 'Average Mood Score',
+                        data: impact,
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.8)',
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(34, 197, 94, 0.8)',
+                            'rgba(59, 130, 246, 0.8)',
+                            'rgba(16, 185, 129, 0.8)',
+                            'rgba(245, 158, 11, 0.8)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e574e8c715a7e7',t:'MTc1Nzc0MzU2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;" src="./MindWell - Mental Health Platform_files/saved_resource.html"></iframe><!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+
+
+</body></html>
